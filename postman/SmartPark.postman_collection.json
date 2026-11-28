@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "SmartPark API",
+    "description": "Endpoint sesuai Tabel L4.3 proposal PKM-KC SmartPark",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "SP3F2A9C1D7E4B805" }
+  ],
+  "item": [
+    {
+      "name": "01. Status Slot",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/slots", "host": ["{{baseUrl}}"], "path": ["api", "slots"] }
+      }
+    },
+    {
+      "name": "02. Pesan Slot 03",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"slot\": \"03\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/tickets", "host": ["{{baseUrl}}"], "path": ["api", "tickets"] }
+      }
+    },
+    {
+      "name": "03. Simulasi Sensor (slot 03 + gerbang masuk)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"device\": \"postman\",\n  \"slots\": [0,0,1,0,0,0,0,0],\n  \"gate_in\": 1,\n  \"gate_out\": 0\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/device/sync", "host": ["{{baseUrl}}"], "path": ["api", "device", "sync"] }
+      }
+    },
+    {
+      "name": "04. Scan QR di Gerbang Keluar",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"token\": \"{{token}}\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/exit/scan", "host": ["{{baseUrl}}"], "path": ["api", "exit", "scan"] }
+      }
+    },
+    {
+      "name": "05. Daftar Tiket",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/tickets", "host": ["{{baseUrl}}"], "path": ["api", "tickets"] }
+      }
+    },
+    {
+      "name": "06. Konfirmasi Pembayaran",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": { "raw": "{{baseUrl}}/api/tickets/1/pay", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "1", "pay"] }
+      }
+    },
+    {
+      "name": "07. Status Perangkat",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/device/status", "host": ["{{baseUrl}}"], "path": ["api", "device", "status"] }
+      }
+    },
+    {
+      "name": "08. Statistik",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/stats", "host": ["{{baseUrl}}"], "path": ["api", "stats"] }
+      }
+    },
+    {
+      "name": "09. Pengaturan Tarif",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tarif_jam_pertama\": 2000,\n  \"tarif_jam_berikutnya\": 1000,\n  \"batas_pesan_menit\": 5\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/settings", "host": ["{{baseUrl}}"], "path": ["api", "settings"] }
+      }
+    }
+  ]
+}

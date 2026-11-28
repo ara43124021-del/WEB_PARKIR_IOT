@@ -1,0 +1,101 @@
+/* ---------- Struk digital ---------- */
+.receipt-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px; }
+.receipt-toolbar-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+.receipt {
+    width: min(560px, 100%);
+    margin: 0 auto;
+    padding: 30px 32px 24px;
+    border-radius: 20px;
+    border: 1px solid rgba(25, 227, 162, 0.24);
+    background: linear-gradient(165deg, #12304a, #091d31);
+    box-shadow: var(--shadow), 0 0 60px rgba(25, 227, 162, 0.06);
+    position: relative;
+}
+.receipt::before, .receipt::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: 24px;
+    height: 24px;
+    background: var(--bg);
+    border: 1px solid rgba(25, 227, 162, 0.24);
+}
+.receipt::before { left: -12px; border-radius: 50% 0 0 50%; border-right: 0; }
+.receipt::after { right: -12px; border-radius: 0 50% 50% 0; border-left: 0; }
+
+.receipt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.receipt-brand { display: flex; align-items: center; gap: 10px; }
+.receipt-brand strong { display: block; font-size: 16px; }
+.receipt-brand small { font-size: 9.5px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+.receipt-title { text-align: center; padding: 24px 0 14px; }
+.receipt-title h1 { margin-bottom: 5px; font-size: 27px; letter-spacing: 1px; font-family: "Cascadia Code", Consolas, monospace; color: var(--accent); }
+.receipt-title p { color: var(--muted); font-size: 12px; margin: 0; }
+.receipt-divider { position: relative; height: 1px; margin: 8px 0 20px; border-top: 1px dashed rgba(150, 195, 225, 0.28); text-align: center; }
+.receipt-divider span { position: relative; top: -11px; padding: 0 9px; background: #0d263c; color: var(--muted); font-size: 13px; }
+
+.receipt-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px; }
+.receipt-info span { display: block; font-size: 9.5px; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+.receipt-info strong { font-size: 13.5px; }
+.receipt-info strong.accent { color: var(--accent); font-size: 18px; }
+
+.receipt-map { border-radius: 14px; border: 1px solid var(--line); background: rgba(4, 16, 28, 0.6); padding: 14px; margin-bottom: 22px; }
+.receipt-map-head { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; margin-bottom: 10px; }
+.receipt-map-head strong { letter-spacing: 1px; }
+.receipt-map-head span { color: var(--muted); }
+.route-map svg { width: 100%; height: auto; display: block; }
+.route-map .map-slot { fill: rgba(25, 227, 162, 0.07); stroke: rgba(25, 227, 162, 0.3); stroke-width: 1; }
+.route-map .map-slot.target { fill: rgba(25, 227, 162, 0.28); stroke: var(--accent); stroke-width: 2; }
+.route-map .map-lane { stroke: rgba(150, 195, 225, 0.3); stroke-width: 10; stroke-linecap: round; }
+.route-map .map-route { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 7 5; }
+.route-map .map-pin { fill: var(--accent); stroke: #041a12; stroke-width: 2; }
+.route-map .map-text { fill: #a9c6da; font-size: 7px; font-family: sans-serif; font-weight: 700; }
+.route-map .map-text.target { fill: #041a12; font-size: 10px; }
+
+.receipt-qr { display: flex; align-items: center; gap: 20px; }
+.qr-frame { width: 138px; height: 138px; flex-shrink: 0; padding: 10px; border-radius: 12px; background: #ffffff; display: grid; place-items: center; }
+.qr-frame svg { width: 100% !important; height: 100% !important; }
+.qr-frame svg path { fill: #0a1c2f !important; }
+.qr-caption strong { font-size: 13px; }
+.qr-caption p { font-size: 10.5px; line-height: 1.6; color: var(--muted); margin: 6px 0 9px; }
+.qr-caption code { display: inline-block; font-size: 10px; color: var(--accent); word-break: break-all; }
+.receipt-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; color: var(--muted); }
+.receipt-hint { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 18px; }
+
+/* ---------- Login ---------- */
+.login-wrap { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 20px; }
+.login-card { width: min(430px, 100%); padding: 34px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(18, 48, 73, 0.95), rgba(8, 24, 40, 0.97)); box-shadow: var(--shadow); }
+.login-card .brand { margin-bottom: 26px; }
+.login-card h1 { font-size: 27px; margin-bottom: 7px; }
+.login-card > p { font-size: 12.5px; margin-bottom: 24px; }
+.login-hint { margin-top: 20px; padding: 13px; border-radius: 11px; background: rgba(4, 16, 28, 0.6); font-size: 11px; color: var(--muted); text-align: center; }
+.login-hint code { color: #a4c9e6; }
+.back-home { font-size: 12px; color: var(--muted); }
+.back-home:hover { color: var(--accent); }
+
+@media (max-width: 600px) {
+    .receipt { padding: 22px 20px; }
+    .receipt-info { gap: 12px; }
+    .receipt-qr { flex-direction: column; text-align: center; }
+    .receipt-toolbar { flex-direction: column; align-items: start; }
+}
+
+@media print {
+    body { background: #fff !important; color: #0b1c2c !important; }
+    body::before, .bg-orbs, .topbar, .footer, .no-print { display: none !important; }
+    .page { padding: 0 !important; min-height: 0 !important; }
+    .receipt {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        background: #fff !important;
+        color: #0b1c2c !important;
+        width: 100% !important;
+    }
+    .receipt::before, .receipt::after { background: #fff; border-color: #cbd5e1; }
+    .receipt-title h1, .receipt-info strong.accent, .qr-caption code { color: #0b6247 !important; }
+    .muted, .receipt-title p, .receipt-info span, .receipt-map-head span, .qr-caption p, .receipt-foot { color: #4b6478 !important; }
+    .receipt-divider { border-color: #94a3b8 !important; }
+    .receipt-divider span { background: #fff !important; }
+    .receipt-map { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+    .qr-frame { background: #fff !important; }
+}
