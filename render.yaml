@@ -21,7 +21,9 @@ services:
       - key: DB_SSLMODE
         value: require
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: web-parkir-iot-db
+          property: connectionString
       - key: CACHE_DRIVER
         value: file
       - key: SESSION_DRIVER
@@ -29,3 +31,8 @@ services:
       - key: QUEUE_CONNECTION
         value: sync
     initialDeployHook: php artisan db:seed --force
+
+databases:
+  - name: web-parkir-iot-db
+    plan: free
+    databaseName: smartpark
